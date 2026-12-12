@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "status_values": [
+    "todo",
+    "in_progress",
+    "blocked",
+    "done"
+  ],
+  "tasks": [
+    {
+      "id": "M1-01",
+      "title": "Repository and tooling",
+      "depends_on": [],
+      "specs": [
+        "docs/setup.md"
+      ],
+      "owned_areas": [
+        "root config",
+        "compose.yaml",
+        "apps/web scaffold",
+        "apps/api scaffold"
+      ],
+      "acceptance": "Web/API run; health endpoints; lockfiles; DB reachable.",
+      "status": "blocked",
+      "blocker": "Acceptance cannot be completed in this execution environment: PostgreSQL is not running and Docker is unavailable; local port binding for 8000/3000 is denied. The reference browser host is also unavailable for visual inspection.",
+      "evidence": [
+        "docker compose config — passed",
+        "python3 -m compileall -q app tests — passed",
+        "codegraph status . — passed: 11 files, 30 nodes, 24 edges; index up to date",
+        "codegraph explore 'health FastAPI Next.js' — passed: API and web health routes resolved",
+        "UV_CACHE_DIR=/tmp/bank-heist-uv-cache uv run python -m pytest -v — passed: 1 test",
+        "apps/web npm run typecheck — passed",
+        "apps/web npm run build — passed",
+        "apps/web npm run lint — blocked: Next.js prompted for missing ESLint configuration",
+        "curl localhost:8000/health, /health/db and localhost:3000/api/health — blocked: services not reachable",
+        "uvicorn and next dev startup — blocked: sandbox denied port binding (EPERM)",
+        "docker compose ps — passed command, no running services; Docker daemon unavailable for startup",
+        "browser reference inspection — blocked: browser access host unavailable"
+      ]
+    },
+    {
+      "id": "M1-02",
+      "title": "Auth decision",
+      "depends_on": [],
+      "specs": [
+        "docs/auth.md"
+      ],
+      "owned_areas": [
+        "docs/auth.md",
+        "docs/architecture.md"
+      ],
+      "acceptance": "Owner approves provider; token/session flow and local testing documented.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-03",
+      "title": "Database and migrations",
+      "depends_on": [
+        "M1-01",
+        "M1-02"
+      ],
+      "specs": [
+        "docs/data-model.md"
+      ],
+      "owned_areas": [
+        "apps/api migrations",
+        "ORM mappings"
+      ],
+      "acceptance": "Fresh PostgreSQL migrates; seed twice; uniqueness and FK checks pass.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-04",
+      "title": "Identity and authorization",
+      "depends_on": [
+        "M1-03"
+      ],
+      "specs": [
+        "docs/auth.md",
+        "docs/api.md"
+      ],
+      "owned_areas": [
+        "identity module",
+        "auth UI routes"
+      ],
+      "acceptance": "OIDC flow or explicitly test-only adapter; role and isolation tests; real provider smoke required before public release.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-05",
+      "title": "Editorial design foundation",
+      "depends_on": [
+        "M1-01"
+      ],
+      "specs": [
+        "context.md",
+        "docs/frontend.md"
+      ],
+      "owned_areas": [
+        "web global CSS",
+        "shared editorial components"
+      ],
+      "acceptance": "Tokens, responsive frame/divider/CTA, focus and reduced motion reviewed.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-06",
+      "title": "Public landing",
+      "depends_on": [
+        "M1-05"
+      ],
+      "specs": [
+        "context.md",
+        "docs/frontend.md"
+      ],
+      "owned_areas": [
+        "web public landing route"
+      ],
+      "acceptance": "Eight sections in approved order; legal framing, responsive layout, no false feature claims.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-07",
+      "title": "Player onboarding",
+      "depends_on": [
+        "M1-04",
+        "M1-05"
+      ],
+      "specs": [
+        "docs/data-model.md",
+        "docs/api.md",
+        "docs/frontend.md"
+      ],
+      "owned_areas": [
+        "players module",
+        "onboarding route"
+      ],
+      "acceptance": "One player per user; validation; idempotent completion; E2E.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-08",
+      "title": "Game domain and scripted case",
+      "depends_on": [
+        "M1-03"
+      ],
+      "specs": [
+        "docs/game-engine.md",
+        "docs/data-model.md"
+      ],
+      "owned_areas": [
+        "missions",
+        "sessions",
+        "cases",
+        "conversation domain",
+        "scenarios"
+      ],
+      "acceptance": "Versioned scenario; transition and scripted provider unit tests pass.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-09",
+      "title": "Game API and supervisor actions",
+      "depends_on": [
+        "M1-04",
+        "M1-08"
+      ],
+      "specs": [
+        "docs/api.md",
+        "docs/game-engine.md"
+      ],
+      "owned_areas": [
+        "game API",
+        "supervisor",
+        "events",
+        "API integration tests"
+      ],
+      "acceptance": "Owner isolation; revision, idempotency and atomic events; valid/invalid paths tested.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-10",
+      "title": "Play Page dashboard",
+      "depends_on": [
+        "M1-07",
+        "M1-09"
+      ],
+      "specs": [
+        "docs/frontend.md",
+        "docs/api.md"
+      ],
+      "owned_areas": [
+        "game dashboard",
+        "stats endpoint",
+        "shift log"
+      ],
+      "acceptance": "Nine stats with correct empty states, last-run spotlight, resume, filters, expandable log.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-11",
+      "title": "Briefing and Operations",
+      "depends_on": [
+        "M1-09",
+        "M1-07"
+      ],
+      "specs": [
+        "docs/frontend.md",
+        "docs/game-engine.md"
+      ],
+      "owned_areas": [
+        "briefing route",
+        "operations route",
+        "conversation UI"
+      ],
+      "acceptance": "First chat, clarification, takeover, human reply, return and resolution wired to API.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-12",
+      "title": "Results and recovery",
+      "depends_on": [
+        "M1-10",
+        "M1-11"
+      ],
+      "specs": [
+        "docs/frontend.md",
+        "docs/testing.md"
+      ],
+      "owned_areas": [
+        "results route",
+        "resume integration"
+      ],
+      "acceptance": "Results persisted; reload and second login resume correctly; conflicts recover.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    },
+    {
+      "id": "M1-13",
+      "title": "CI and release checks",
+      "depends_on": [
+        "M1-06",
+        "M1-12"
+      ],
+      "specs": [
+        "docs/setup.md",
+        "docs/testing.md"
+      ],
+      "owned_areas": [
+        "CI workflows",
+        "E2E tests",
+        "README"
+      ],
+      "acceptance": "Actual lint/typecheck/build/integration/E2E evidence; review privacy/auth; blockers documented.",
+      "status": "todo",
+      "blocker": null,
+      "evidence": []
+    }
+  ]
+}

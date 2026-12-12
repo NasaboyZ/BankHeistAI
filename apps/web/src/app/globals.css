@@ -1,0 +1,7 @@
+:root { color-scheme: light; background: #f8f6f1; color: #1a1918; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; }
+main { max-width: 72rem; margin: 0 auto; padding: 12rem 2rem; }
+.eyebrow { letter-spacing: .14em; font-size: .75rem; }
+h1 { max-width: 12ch; font-family: Georgia, serif; font-size: clamp(3rem, 10vw, 8rem); line-height: .95; margin: 1rem 0; }
+a { color: #1a1918; background: #e7f62a; padding: .75rem 1rem; display: inline-block; margin-top: 1rem; }

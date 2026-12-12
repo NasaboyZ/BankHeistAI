@@ -1,0 +1,18 @@
+# M1 First Shift — executable behavior
+M1 goal: from authenticated account through onboarding and briefing to one completed fictional customer service case, resume after reload/login, show actual saved result. No real LLM or voice yet. Label scripted training mode. Later full narrative Operation Nightfall.
+
+## State machines
+Session CREATED → BRIEFING → ACTIVE → COMPLETED; CREATED/BRIEFING/ACTIVE → ABANDONED explicitly; completed immutable except read. Create may start in CREATED; `OPEN_BRIEFING` and `BEGIN_SHIFT` explicit commands, BEGIN_SHIFT seeds case exactly once. Case QUEUED → ACTIVE ↔ AWAITING_INPUT → RESOLVED (or FAILED if explicit scenario rule). Conversation OPEN → CLOSED; AI ↔ HUMAN separate control mode. No transition purely from URL. Current chapter progress updated in same transaction. M1 one chapter, one case; future chapters event-triggered by verified hypothesis, not wall clock.
+
+## Sample scenario `first-shift/v1.json`
+- fictional customer Lukas M.: “Ich brauche meinen Kontoauszug.” Assistant scripted: “Für welchen Monat benötigen Sie den Auszug?” Player chooses clarification (statement_month), customer replies “November.” Assistant offers fictional portal guidance. Player can take over, send an allowed scripted response or return control. Resolve only after month confirmed and guidance delivered. No real banking advice or real links. Alternative safe branch: request human help, takeover and resolve with scripted guidance. Invalid action no state change; case outcome feedback explains why. Store messages in order; scenario cursor server-owned. No hidden answer in API.
+- Score optional M1 (0 or deterministic objective points); no arbitrary rewards, no loss for provider error. Active time from documented server accounting (pause on inactivity, cap heartbeat deltas; M1 may omit time metric until implemented). Completed result includes actions taken and educational takeaway.
+
+## Provider ports
+`ConversationProvider.generate_response(context) -> ConversationResponse` async or sync consistently; context includes sanitized transcript, approved scenario facts, validated supervisor command and control mode; response includes text and optional typed suggestions, no direct DB writes. Scripted provider deterministic; no network. Conversation service validates suggested actions against game engine. Future LangGraph provider may stream events; cancel/invalidate in-flight generation on override via revision check, never commit stale response. Separate customer simulator (scripted first) and assistant provider; avoid model deciding scenario truth.
+
+## Supervisor actions
+OBSERVE (UI only unless analytics), REQUEST_CLARIFICATION(field allowlist), TAKE_OVER_CONVERSATION, SEND_HUMAN_REPLY (M1 constrained response choices), RETURN_CONTROL_TO_AI, RESOLVE_CASE. Future MARK_EVIDENCE, ESCALATE_CASE. Idempotent commands, audit actor/time and before/after mode; no arbitrary prompt injection. Human reply allowed only HUMAN. Closing requires case objective and authorized player. State mutation + event atomic; duplicate click same key returns same result. Later evidence and risk logic deterministic and separately tested.
+
+## Acceptance walkthrough
+New account → verify → login → codename → dashboard empty state → start First Shift → briefing → begin → see first chat → request clarification → take over → send approved response → resolve → completed results → logout → login on second browser → same saved result. Test alternate path and invalid actions. Tutorial text never blocks keyboard access. M1 does not require full fraud story, case board or AI metrics; landing clearly labels future features.

@@ -1,0 +1,218 @@
+
+# ==========================================
+# BANK HEIST AI — .gitignore
+# ==========================================
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+secrets/
+
+# ==========================================
+# Node.js & pnpm
+# ==========================================
+
+node_modules/
+.pnpm-store/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+
+# ==========================================
+# Next.js & Frontend
+# ==========================================
+
+.next/
+out/
+dist/
+build/
+.turbo/
+next-env.d.ts
+.eslintcache
+.stylelintcache
+
+# ==========================================
+# Python & FastAPI
+# ==========================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.python-env/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# Python quality tools
+.ruff_cache/
+.mypy_cache/
+.pytype/
+.pyright/
+.pytest_cache/
+.hypothesis/
+.tox/
+.nox/
+
+# ==========================================
+# Testing & Code Coverage
+# ==========================================
+
+coverage/
+.coverage
+.coverage.*
+coverage.xml
+coverage-final.json
+lcov.info
+htmlcov/
+test-results/
+test-reports/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+junit.xml
+
+# ==========================================
+# CodeGraph
+# ==========================================
+
+.codegraph/
+.codegraph-*/
+
+# ==========================================
+# Codex & AI tools
+# ==========================================
+
+.codex/auth.json
+.codex/sessions/
+.codex/log/
+.codex/history.jsonl
+.codex/tmp/
+.codex/config.local.toml
+
+# ==========================================
+# Docker & Database
+# ==========================================
+
+docker-compose.override.yml
+compose.override.yml
+postgres-data/
+pgdata/
+db-data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.dump
+
+# ==========================================
+# AWS & Cloud
+# ==========================================
+
+.aws/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# ==========================================
+# Vercel
+# ==========================================
+
+.vercel/
+
+# ==========================================
+# SonarQube & Security Reports
+# ==========================================
+
+.scannerwork/
+.sonar/
+bandit-report.json
+gitleaks-report.json
+pip-audit-report.json
+
+# ==========================================
+# AI Evaluation & Observability
+# ==========================================
+
+.deepeval/
+.chroma/
+chroma_data/
+langfuse-data/
+evals/results/
+evals/artifacts/
+recordings/
+
+# ==========================================
+# IDE & Editors
+# ==========================================
+
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Operating Systems
+# ==========================================
+
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Logs & Temporary Files
+# ==========================================
+
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+*.pid
+tmp/
+temp/
+
+# ==========================================
+# Files that MUST be version controlled
+# ==========================================
+
+!pnpm-lock.yaml
+!uv.lock
+!package.json
+!pyproject.toml
+!.python-version
+!.node-version
+!.nvmrc
+!AGENTS.md
+!context.md
+!skills.md
+!START-CODEX.md
+!README-CODEX.md

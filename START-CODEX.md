@@ -1,0 +1,5 @@
+# Start prompt — copy into Codex
+Read AGENTS.md, context.md, skills.md, docs/task-graph.md and docs/tasks.json. Apply $implement-task. Inspect my existing repository and check tool versions; do not overwrite existing code. Start only M1-01, read docs/setup.md and docs/architecture.md. Implement the minimal reproducible local Next.js + FastAPI + PostgreSQL setup, lock dependencies, add health checks and run verification. Report actual commands and outcomes. Update task status if acceptance passes. Do not provision AWS, implement authentication or add AI yet. M1-02 is a separate owner decision. For UI work use $editorial-design and $ux-writing; adapt Table Tales editorial style to our fictional defensive game, not a board game archive. Stop at the task boundary and list the next ready tasks.
+
+## Follow-up prompt
+Execute the next ready task from docs/tasks.json using $implement-task. Respect dependencies, file ownership and approved decisions. Report changed files and tests. Do not skip acceptance or claim unrun tests.
