@@ -12,13 +12,41 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+	"bandit>=1.8,<2",
   "httpx>=0.28,<1",
-  "pytest>=8.3,<9",
+	"mypy>=1.15,<2",
+	"pip-audit>=2.9,<3",
+	"pytest>=8.3,<10",
+	"pytest-cov>=6,<7",
   "ruff>=0.11,<1",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-markers"
+markers = [
+    "integration: tests requiring external services such as PostgreSQL",
+]
 
 [tool.ruff]
 line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["app", "tests"]
+
+[tool.bandit]
+targets = ["app"]
+exclude_dirs = ["tests"]

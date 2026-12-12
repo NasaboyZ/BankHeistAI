@@ -8,6 +8,43 @@
   ],
   "tasks": [
     {
+      "id": "QE-01",
+      "title": "CI/CD and software quality foundation",
+      "depends_on": [],
+      "specs": [
+        "docs/ci-cd.md",
+        "docs/code-quality.md",
+        "docs/deployment.md",
+        "docs/testing.md"
+      ],
+      "owned_areas": [
+        "root quality config",
+        ".github workflows",
+        "quality skill",
+        "deployment documentation"
+      ],
+      "acceptance": "Reproducible frontend/backend checks, security automation, deployment guidance and manual integration blockers are documented without secrets.",
+      "status": "blocked",
+      "blocker": "Frontend Prettier check reports existing unformatted user-owned files, and Playwright E2E cannot start because this execution sandbox denies local port binding (EPERM on 127.0.0.1:3000). Run formatting review and E2E in a normal developer/CI environment before marking done.",
+      "evidence": [
+        "corepack pnpm install --frozen-lockfile — passed",
+        "frontend ESLint — passed",
+        "frontend TypeScript strict typecheck — passed",
+        "frontend Vitest coverage — passed: 1 test",
+        "frontend Next.js production build — passed",
+        "backend uv sync --locked — passed",
+        "backend Ruff lint and format — passed",
+        "backend mypy — passed",
+        "backend Pytest with coverage — passed: 1 test; 69% total coverage",
+        "backend Bandit — passed",
+        "backend pip-audit — passed: no known vulnerabilities",
+        "docker compose config — passed",
+        "gitleaks workflow configured; local binary unavailable",
+        "Prettier check — blocked: existing user-owned frontend files are not formatted",
+        "Playwright E2E — blocked: sandbox denied local port binding with EPERM"
+      ]
+    },
+    {
       "id": "M1-01",
       "title": "Repository and tooling",
       "depends_on": [],
@@ -107,9 +144,15 @@
         "shared editorial components"
       ],
       "acceptance": "Tokens, responsive frame/divider/CTA, focus and reduced motion reviewed.",
-      "status": "todo",
-      "blocker": null,
-      "evidence": []
+      "status": "blocked",
+      "blocker": "Editorial foundation implemented, but visual acceptance is pending because the local web server cannot bind in this environment and Playwright viewport screenshots could not be captured.",
+      "evidence": [
+        "apps/web/src/app/globals.css — paper-first tokens, responsive layout, focus styling and reduced-motion preference implemented",
+        "apps/web/src/app/page.tsx — reusable SectionDivider, signal mark and dossier graphic implemented",
+        "apps/web npm run typecheck — passed",
+        "apps/web npm run build — passed",
+        "Playwright screenshots at 390/768/1440 — blocked by sandbox port binding"
+      ]
     },
     {
       "id": "M1-06",
@@ -125,9 +168,15 @@
         "web public landing route"
       ],
       "acceptance": "Eight sections in approved order; legal framing, responsive layout, no false feature claims.",
-      "status": "todo",
-      "blocker": null,
-      "evidence": []
+      "status": "blocked",
+      "blocker": "Landing page implemented, but responsive visual comparison and screenshot review remain blocked by local server/browser access restrictions.",
+      "evidence": [
+        "apps/web/src/app/page.tsx — eight approved sections, fictional disclaimer, original SVG/CSS dossier illustration and no real-bank claims",
+        "apps/web npm run typecheck — passed",
+        "apps/web npm run build — passed",
+        "Reference inspection — https://tabletales.crz.studio/ reachable for textual structure; computer-use browser host unavailable for viewport comparison",
+        "Playwright desktop/mobile screenshots — not run because the web server cannot bind to port 3000 in this environment"
+      ]
     },
     {
       "id": "M1-07",

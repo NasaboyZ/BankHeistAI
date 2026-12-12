@@ -41,6 +41,7 @@ build/
 next-env.d.ts
 .eslintcache
 .stylelintcache
+.vite/
 
 # ==========================================
 # Python & FastAPI
@@ -93,6 +94,7 @@ junit.xml
 
 .codegraph/
 .codegraph-*/
+.codegraph-cache/
 
 # ==========================================
 # Codex & AI tools
@@ -199,6 +201,7 @@ logs/
 *.pid
 tmp/
 temp/
+.DS_Store?
 
 # ==========================================
 # Files that MUST be version controlled

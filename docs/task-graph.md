@@ -3,6 +3,7 @@ Status source: `docs/tasks.json`. All tasks initially todo. Only start tasks who
 
 ```mermaid
 flowchart TD
+  QE_01["QE-01 CI/CD and software quality foundation"]
   M1_01["M1-01 Repository and tooling"]
   M1_02["M1-02 Auth decision"]
   M1_03["M1-03 Database and migrations"]
@@ -36,8 +37,11 @@ flowchart TD
   M1_12 --> M1_13
 ```
 
+QE-01 is an independent repository-quality task. It does not unlock gameplay tasks and does not create a cycle with M1-13; M1-13 remains the application release-check task gated by the playable product.
+
 | ID | Deliverable | Dependencies | Acceptance |
 |---|---|---|---|
+| QE-01 | CI/CD and software quality foundation | — | Reproducible frontend/backend checks, security automation, deployment guidance and manual integration blockers are documented without secrets. |
 | M1-01 | Repository and tooling | — | Web/API run; health endpoints; lockfiles; DB reachable. |
 | M1-02 | Auth decision | — | Owner approves provider; token/session flow and local testing documented. |
 | M1-03 | Database and migrations | M1-01, M1-02 | Fresh PostgreSQL migrates; seed twice; uniqueness and FK checks pass. |
